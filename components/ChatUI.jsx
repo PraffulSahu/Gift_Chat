@@ -134,6 +134,16 @@ export default function ChatWithSidebar() {
     },
   };
 
+  // Keep html.dark in sync so global styles pick it up
+  useEffect(() => {
+    const root = document.documentElement;
+    if (isDarkMode) {
+      root.classList.add("dark");
+    } else {
+      root.classList.remove("dark");
+    }
+  }, [isDarkMode]);
+
   // --- WebSocket Setup ---
   // Generate unique session/user IDs for each chat session
   const sessionID = useMemo(() => uuidv4(), []);
@@ -233,16 +243,18 @@ export default function ChatWithSidebar() {
           {product.productName}
         </h3>
         <p className={`mt-1 text-xs ${isDarkMode ? "text-gray-300" : "text-gray-600"} line-clamp-2`}>
-          {product.description || "No description available."}
+          {Array.isArray(product.features) && product.features.length > 0
+            ? product.features.slice(0, 3).join(" • ")
+            : (product.description || "No description available.")}
         </p>
 
         <div className="mt-4 flex items-center justify-between">
           <span className={`text-lg font-bold ${isDarkMode ? "text-white" : "text-gray-900"}`}>
             {product.price || "N/A"}
           </span>
-          <button className="rounded-lg bg-gradient-to-r from-blue-500 to-indigo-500 px-3 py-2 text-xs font-medium text-white shadow hover:from-blue-600 hover:to-indigo-600 focus:outline-none">
+          <a href={product.productUrl || "#"} target="_blank" rel="noopener noreferrer" className="rounded-lg bg-gradient-to-r from-blue-500 to-indigo-500 px-3 py-2 text-xs font-medium text-white shadow hover:from-blue-600 hover:to-indigo-600 focus:outline-none">
             BUY NOW
-          </button>
+          </a>
         </div>
       </div>
     );
