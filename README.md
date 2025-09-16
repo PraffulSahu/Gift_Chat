@@ -1,37 +1,41 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+## ChatUI (Next.js)
 
-## Getting Started
+Production-ready Next.js app for a chat UI. Includes Tailwind CSS v4, ESLint, and Vercel-friendly configuration.
 
-First, run the development server:
+### Prerequisites
+- Node.js 18+ (recommended 20+)
+- npm or yarn or pnpm
 
+### Getting Started
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+App runs on http://localhost:3000
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+### Build and Start (Production)
+```bash
+npm run build
+npm start
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Deploy to Vercel
+1. Push this repo to GitHub.
+2. In Vercel, import the repository.
+3. Framework Preset: Next.js (auto-detected)
+4. Build Command: `next build` (default)
+5. Output Directory: `.vercel/output` (auto) or leave default
+6. Environment variables: add any required `.env` keys if you use them.
 
-## Learn More
+### Scripts
+- `dev`: Next.js dev server with Turbopack
+- `build`: Production build
+- `start`: Production server
+- `lint`: Run ESLint
 
-To learn more about Next.js, take a look at the following resources:
+### Notes
+- Project uses `next.config.mjs` as the single source of Next.js configuration.
+- `.gitignore` excludes build artifacts and environment files.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
-# nurix-demos
