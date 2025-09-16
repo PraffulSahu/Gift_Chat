@@ -217,79 +217,6 @@ export default function ChatWithSidebar() {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages]);
 
-  //   const ProductCard = ({ product, isDarkMode }) => {
-  //   return (
-  //     <div
-  //       className={`w-[250px] h-[320px] rounded-3xl overflow-hidden transition-all duration-300 hover:scale-[1.02] flex flex-col ${
-  //         isDarkMode ? "bg-gray-800" : "bg-white"
-  //       }`}
-  //       style={{
-  //         boxShadow: "none",
-  //         border: "none"
-  //       }}
-  //     >
-  //       {/* Product Image Container - Takes up more space */}
-  //       <div className={`relative px-2 flex-1 ${isDarkMode ? 'bg-white' : 'bg-white'}`} style={{marginTop: '-26px', borderRadius: '24px', overflow: 'hidden'}} >
-  //         <div className="w-full h-full flex items-center justify-center">
-  //           <img
-  //             src={product.imageUrl || "/placeholder-image.jpg"}
-  //             alt={product.productName || "Product"}
-  //             className="w-full h-full object-contain transition-transform duration-300 hover:scale-102"
-  //             style={{width: '100%', height: '100%', borderRadius: '24px'}}
-  //             onError={(e) => {
-  //               e.target.src =
-  //                 "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgdmlld0JveD0iMCAwIDIwMCAyMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIyMDAiIGhlaWdodD0iMjAwIiBmaWxsPSIjRjNGNEY2Ii8+CjxwYXRoIGQ9Ik02MCA2MEgxNDBWMTQwSDYwVjYwWiIgZmlsbD0iI0Q1RDlERCIvPgo8L3N2Zz4K";
-  //             }}
-  //           />
-  //         </div>
-  //         {/* Flipkart-style badge */}
-
-  //       </div>
-  //       {/* Product Info - Takes up remaining space */}
-  //       <div className="p-4 flex flex-col justify-between" style={{marginTop: '-16px', minHeight: '120px', border: 'none', boxShadow: 'none' }}>
-  //         <div className="mb-3">
-  //           <h3
-  //             className={`font-semibold text-sm mb-2 leading-tight ${
-  //               isDarkMode ? "text-white" : "text-gray-900"
-  //             }`}
-  //           >
-  //             {product.productName}
-  //           </h3>
-  //           <p
-  //             className={`text-xs leading-relaxed ${
-  //               isDarkMode ? "text-gray-300" : "text-gray-600"
-  //             }`}
-  //           >
-  //             {product.features && product.features.length > 0
-  //               ? product.features.join(' • ')
-  //               : "Premium quality product with exceptional features."}
-  //           </p>
-  //         </div>
-  //         {/* Price and Button Row */}
-  //         <div className="flex items-center justify-between mt-auto">
-  //           <div className="flex flex-col">
-  //             <span
-  //               className={`font-bold text-lg ${
-  //                 isDarkMode ? "text-white" : "text-gray-900"
-  //               }`}
-  //             >
-  //               {product.price || "N/A"}
-  //             </span>
-  //           </div>
-  //           <a
-  //             href={product.productUrl || "#"}
-  //             target="_blank"
-  //             rel="noopener noreferrer"
-  //             className="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-full font-medium text-xs transition-all duration-200 hover:scale-105"
-  //           >
-  //             BUY NOW
-  //           </a>
-  //         </div>
-  //       </div>
-  //     </div>
-  //   );
-  // };
-
   const ProductCard = ({ product, isDarkMode }) => {
     return (
       <div className="max-w-[250px] h-[310px] rounded-2xl border border-gray-200 bg-white pt-2 pl-2 pr-2 pb-4 shadow hover:shadow-lg transition">
@@ -635,7 +562,10 @@ export default function ChatWithSidebar() {
                 background: "linear-gradient(135deg, #e0f2fe 0%, #d1fae5 100%)",
               }}
             >
-              <DashboardNavbar />
+              <DashboardNavbar onNewChat={() => {
+                setMessages([]);
+                setInputText("");
+              }} darkMode={isDarkMode} onToggleDarkMode={() => setIsDarkMode((v) => !v)} />
               <div className="h-[78%] overflow-y-auto p-6 rounded-2xl ">
                 {messages.length === 0 && (
                   <div className="flex flex-col items-center justify-center h-full text-center">
@@ -681,11 +611,7 @@ export default function ChatWithSidebar() {
                         return (
                           <button
                             key={index}
-                            onClick={() =>
-                              setInputText(
-                                `Find me ${suggestion.name.toLowerCase()}`
-                              )
-                            }
+                            onClick={() => handleQuickAdd(`Find me ${suggestion.name.toLowerCase()}`)}
                             className={`flex items-center gap-3 p-4 rounded-xl text-left transition-all duration-200 hover:scale-105 ${
                               isDarkMode
                                 ? "bg-gray-800 text-white hover:bg-gray-700"

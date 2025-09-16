@@ -12,7 +12,7 @@ const GiftFinderChatInput = (
       backgroundPosition: "0 0, 10px 10px"
     }}>
       <div className="max-w-lg mx-auto p-2">
-        <div className="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
+        <div className="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden animate-[fadeInUp_180ms_ease-out]">
           {/* Chat input area */}
           <div className="relative">
             <div className="flex items-center p-2 gap-1.5">
@@ -28,7 +28,7 @@ const GiftFinderChatInput = (
                   onChange={(e) => setInputText(e.target.value)}
                   onKeyDown={handleKeyPress}
                   placeholder="Who are you looking to find a gift for today?"
-                  className="w-full resize-none border-none outline-none text-gray-800 placeholder-gray-500 text-sm leading-normal min-h-[32px] max-h-24 overflow-y-auto bg-transparent py-1.5"
+                  className="w-full resize-none border-none outline-none text-gray-900 placeholder-gray-500 text-sm leading-normal min-h-[32px] max-h-24 overflow-y-auto bg-transparent py-1.5"
                   rows={1}
                   style={{ 
                     resize: 'none'

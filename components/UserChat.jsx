@@ -10,7 +10,7 @@ const UserChat = ({ text, timestamp }) => {
         {/* User Message */}
         <div className="space-y-2">
           <div className="flex justify-end">
-            <div className="bg-blue-500 rounded-2xl rounded-br-md px-5 py-4 max-w-xl">
+            <div className="bg-blue-500 rounded-2xl rounded-br-md px-5 py-4 max-w-xl animate-[fadeInUp_220ms_ease-out]">
               <p className="text-white text-base leading-relaxed">
                 {text}
               </p>
