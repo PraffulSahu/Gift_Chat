@@ -49,6 +49,7 @@ export default function ChatWithSidebar() {
   const [isDarkMode, setIsDarkMode] = useState(false);
   const [selectedCategory, setSelectedCategory] = useState(0);
   const messagesEndRef = useRef(null);
+  const messagesContainerRef = useRef(null);
   const textareaRef = useRef(null);
 
   const sampleProduct = {
@@ -219,29 +220,27 @@ export default function ChatWithSidebar() {
 
   const ProductCard = ({ product, isDarkMode }) => {
     return (
-      <div className="max-w-[250px] h-[310px] rounded-2xl border border-gray-200 bg-white pt-2 pl-2 pr-2 pb-4 shadow hover:shadow-lg transition">
-        <div className="flex justify-center">
+      <div className={`${isDarkMode ? "bg-gray-900 border-gray-700" : "bg-white border-gray-200"} max-w-[250px] h-[320px] rounded-2xl border pt-2 pl-2 pr-2 pb-4 shadow hover:shadow-lg transition`}> 
+        <div className="w-full h-40 rounded-lg bg-white flex items-center justify-center overflow-hidden">
           <img
             src={product.imageUrl || "/placeholder-image.jpg"}
             alt={product.productName || "Product"}
-            width={250}
-            height={250}
-            className="rounded-lg object-contain"
+            className="h-full w-full object-contain"
           />
         </div>
 
-        <h3 className="mt-3 text-lg font-semibold text-gray-800">
+        <h3 className={`mt-3 text-base font-semibold ${isDarkMode ? "text-white" : "text-gray-900"}`}>
           {product.productName}
         </h3>
-        <p className="mt-1 text-sm text-gray-500 line-clamp-3">
+        <p className={`mt-1 text-xs ${isDarkMode ? "text-gray-300" : "text-gray-600"} line-clamp-2`}>
           {product.description || "No description available."}
         </p>
 
         <div className="mt-4 flex items-center justify-between">
-          <span className="text-xl font-bold text-gray-900">
+          <span className={`text-lg font-bold ${isDarkMode ? "text-white" : "text-gray-900"}`}>
             {product.price || "N/A"}
           </span>
-          <button className="rounded-lg bg-gradient-to-r from-blue-500 to-indigo-500 px-4 py-2 text-sm font-medium text-white shadow hover:from-blue-600 hover:to-indigo-600 focus:outline-none">
+          <button className="rounded-lg bg-gradient-to-r from-blue-500 to-indigo-500 px-3 py-2 text-xs font-medium text-white shadow hover:from-blue-600 hover:to-indigo-600 focus:outline-none">
             BUY NOW
           </button>
         </div>
@@ -259,20 +258,17 @@ export default function ChatWithSidebar() {
       sender: "user",
       timestamp: new Date(),
     };
-    setMessages((prev) => {
-      const updated = [...prev, userMessage];
-      // Scroll to bottom after user message
-      setTimeout(() => {
-        const messagesContainer = document.querySelector(".overflow-y-auto");
-        if (messagesContainer) {
-          messagesContainer.scrollTo({
-            top: messagesContainer.scrollHeight,
-            behavior: "smooth",
-          });
-        }
-      }, 0);
-      return updated;
-    });
+    setMessages((prev) => [...prev, userMessage]);
+    // Scroll to bottom after user message
+    setTimeout(() => {
+      if (messagesContainerRef.current) {
+        messagesContainerRef.current.scrollTo({
+          top: messagesContainerRef.current.scrollHeight,
+          behavior: "smooth",
+        });
+      }
+      messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+    }, 0);
     setInputText("");
     setIsTyping(true);
     // Send to AI backend
@@ -308,17 +304,16 @@ export default function ChatWithSidebar() {
         setMessages((prev) => [...prev, newMessage]);
 
         // Robust scroll-to-bottom with multiple attempts
-        const scrollAttempts = [0, 100, 300, 600]; // Try immediately and after various delays
+        const scrollAttempts = [0, 100, 250, 500];
         scrollAttempts.forEach((delay) => {
           const timeoutId = setTimeout(() => {
-            const messagesContainer =
-              document.querySelector(".overflow-y-auto");
-            if (messagesContainer) {
-              messagesContainer.scrollTo({
-                top: messagesContainer.scrollHeight,
+            if (messagesContainerRef.current) {
+              messagesContainerRef.current.scrollTo({
+                top: messagesContainerRef.current.scrollHeight,
                 behavior: "smooth",
               });
             }
+            messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
           }, delay);
           // Clean up timeouts on unmount or next message
           return () => clearTimeout(timeoutId);
@@ -372,7 +367,7 @@ export default function ChatWithSidebar() {
 
   return (
     <div
-      className={`flex overflow-y-hidden flex-col h-screen max-h-screen transition-colors duration-300 bg-white`}
+      className={`flex overflow-y-hidden flex-col h-screen max-h-screen transition-colors duration-300 ${isDarkMode ? "bg-gray-950" : "bg-white"}`}
     >
       {/* MAIN CONTENT: Sidebar + Chat Area */}
       <div className="flex flex-1 min-h-0 bg-transparent">
@@ -554,12 +549,14 @@ export default function ChatWithSidebar() {
           }`}
         >
           {/* Messages Container */}
-          <div className="flex-1 bg-white overflow-y-auto p-4 relative">
+          <div ref={messagesContainerRef} className="flex-1 bg-white overflow-y-auto p-4 relative">
             {/* 3D Chat Container */}
             <div
               className="h-full rounded-2xl transition-all duration-300"
               style={{
-                background: "linear-gradient(135deg, #e0f2fe 0%, #d1fae5 100%)",
+                background: isDarkMode
+                  ? "linear-gradient(135deg, #0b1220 0%, #0c1a12 100%)"
+                  : "linear-gradient(135deg, #e0f2fe 0%, #d1fae5 100%)",
               }}
             >
               <DashboardNavbar onNewChat={() => {
@@ -706,6 +703,7 @@ export default function ChatWithSidebar() {
                     </div>
                   );
                 })}
+                <div ref={messagesEndRef} />
                 {/* Message Input Area - Inside the 3D panel */}
                 {/* <div className={`absolute p-6 border-t rounded-b-2xl ${
                 isDarkMode ? 'border-gray-700' : 'border-gray-200'
